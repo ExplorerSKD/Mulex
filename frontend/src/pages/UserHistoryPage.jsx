@@ -11,7 +11,8 @@ import {
     Activity, Radar, User, Download, Search, Filter,
 } from 'lucide-react';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+// In Vercel, we use relative paths (/api/...) that map to the serverless functions
+const API = import.meta.env.VITE_API_URL || '/api';
 const H = { fontFamily: 'Outfit, sans-serif' };
 const B = { fontFamily: 'Sora, sans-serif' };
 
