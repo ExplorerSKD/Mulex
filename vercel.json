@@ -2,15 +2,15 @@
     "version": 2,
     "builds": [
         {
+            "src": "backend/main.py",
+            "use": "@vercel/python"
+        },
+        {
             "src": "frontend/package.json",
             "use": "@vercel/static-build",
             "config": {
                 "distDir": "dist"
             }
-        },
-        {
-            "src": "backend/main.py",
-            "use": "@vercel/python"
         }
     ],
     "rewrites": [
@@ -19,8 +19,16 @@
             "destination": "/backend/main.py"
         },
         {
-            "source": "/(.*)",
+            "source": "/assets/(.*)",
+            "destination": "/frontend/dist/assets/$1"
+        },
+        {
+            "source": "/(.*\\.(png|ico|svg|jpg|jpeg|mp4|webm))",
             "destination": "/frontend/dist/$1"
+        },
+        {
+            "source": "/(.*)",
+            "destination": "/frontend/dist/index.html"
         }
     ]
 }
