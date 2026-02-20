@@ -340,19 +340,7 @@ export default function AdminPanel({ user, token, onLogout, onBackToDashboard })
                     {/* Sidebar Header */}
                     <div className="p-6 border-b border-white/[0.06]">
                         <div className="flex items-center gap-3">
-                            <motion.div
-                                animate={{ boxShadow: ['0 0 12px rgba(139,92,246,0.3)', '0 0 24px rgba(139,92,246,0.5)', '0 0 12px rgba(139,92,246,0.3)'] }}
-                                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                                className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center"
-                            >
-                                <Shield size={18} className="text-white" />
-                            </motion.div>
-                            <div>
-                                <h1 className="text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-violet-200 to-fuchsia-300" style={H}>
-                                    Admin Panel
-                                </h1>
-                                <p className="text-[10px] text-slate-600 tracking-wider uppercase" style={B}>Control Center</p>
-                            </div>
+                            <img src="/logo.png" alt="MuleX" className="h-10 w-auto object-contain" />
                         </div>
                     </div>
 
@@ -436,10 +424,7 @@ export default function AdminPanel({ user, token, onLogout, onBackToDashboard })
                     >
                         <div className="px-4 py-3 flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center">
-                                    <Shield size={16} className="text-white" />
-                                </div>
-                                <span className="text-sm font-bold text-white" style={H}>Admin Panel</span>
+                                <img src="/logo.png" alt="MuleX" className="h-9 w-auto object-contain" />
                             </div>
                             <div className="flex items-center gap-2">
                                 <button onClick={onBackToDashboard} className="px-3 py-2 text-xs text-slate-400 hover:text-white bg-white/[0.03] rounded-xl border border-white/[0.06] cursor-pointer" style={B}>
@@ -518,9 +503,9 @@ export default function AdminPanel({ user, token, onLogout, onBackToDashboard })
                                                         style={{ background: 'rgba(255,255,255,0.02)' }}
                                                     >
                                                         <div className={`w-6 h-6 rounded-lg flex items-center justify-center text-[10px] ${h.action === 'upload_csv' ? 'bg-emerald-500/15 text-emerald-400' :
-                                                                h.action === 'login' ? 'bg-blue-500/15 text-blue-400' :
-                                                                    h.action === 'create_user' ? 'bg-violet-500/15 text-violet-400' :
-                                                                        'bg-red-500/15 text-red-400'
+                                                            h.action === 'login' ? 'bg-blue-500/15 text-blue-400' :
+                                                                h.action === 'create_user' ? 'bg-violet-500/15 text-violet-400' :
+                                                                    'bg-red-500/15 text-red-400'
                                                             }`}>
                                                             {h.action === 'upload_csv' ? <FileText size={10} /> :
                                                                 h.action === 'login' ? <UserCheck size={10} /> :
@@ -644,8 +629,8 @@ export default function AdminPanel({ user, token, onLogout, onBackToDashboard })
                                                             <td className="px-5 py-3.5" style={{ borderBottom: '1px solid rgba(255,255,255,0.03)' }}>
                                                                 <div className="flex items-center gap-3">
                                                                     <div className={`w-9 h-9 rounded-lg flex items-center justify-center text-xs font-bold ${u.role === 'admin'
-                                                                            ? 'bg-gradient-to-br from-violet-500/25 to-fuchsia-500/25 border border-violet-500/20 text-violet-300'
-                                                                            : 'bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/15 text-cyan-300'
+                                                                        ? 'bg-gradient-to-br from-violet-500/25 to-fuchsia-500/25 border border-violet-500/20 text-violet-300'
+                                                                        : 'bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/15 text-cyan-300'
                                                                         }`}>
                                                                         {u.username[0].toUpperCase()}
                                                                     </div>
@@ -884,12 +869,7 @@ export default function AdminPanel({ user, token, onLogout, onBackToDashboard })
                     <footer className="border-t border-white/[0.04] mt-auto">
                         <div className="px-8 py-5 flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                                <div className="w-5 h-5 rounded bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center">
-                                    <Radar size={10} className="text-white" />
-                                </div>
-                                <span className="text-slate-600 text-[11px]" style={B}>
-                                    Admin Panel © {new Date().getFullYear()}
-                                </span>
+                                <img src="/logo.png" alt="MuleX" className="h-6 w-auto object-contain" />
                             </div>
                             <span className="text-slate-700 text-[10px]" style={B}>Money Muling Detection Engine</span>
                         </div>

@@ -82,7 +82,7 @@ export default function LoginPage() {
     const navigate = useNavigate();
     const { login, user } = useAuth();
 
-    const [activeTab, setActiveTab] = useState('user');
+    const [activeTab, setActiveTab] = useState('guest');
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -162,9 +162,9 @@ export default function LoginPage() {
     };
 
     const tabs = [
+        { id: 'guest', label: 'Guest', icon: Sparkles },
         { id: 'user', label: 'User', icon: User },
         { id: 'admin', label: 'Admin', icon: Shield },
-        { id: 'guest', label: 'Guest', icon: Sparkles },
     ];
 
     const inputStyle = {
@@ -242,9 +242,9 @@ export default function LoginPage() {
                             <motion.div
                                 animate={{ boxShadow: ['0 0 15px rgba(139,92,246,0.3)', '0 0 30px rgba(139,92,246,0.5)', '0 0 15px rgba(139,92,246,0.3)'] }}
                                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                                className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center"
+                                className="h-16 rounded-2xl overflow-hidden"
                             >
-                                <Fingerprint size={26} className="text-white" />
+                                <img src="/logo.png" alt="MuleX" className="h-full w-auto object-contain" />
                             </motion.div>
                         </motion.div>
 
@@ -284,7 +284,7 @@ export default function LoginPage() {
                                     boxShadow: '0 0 20px rgba(139,92,246,0.1)',
                                 }}
                                 animate={{
-                                    left: activeTab === 'user' ? '4px' : activeTab === 'admin' ? 'calc(33.33% + 4px)' : 'calc(66.66% + 4px)',
+                                    left: activeTab === 'guest' ? '4px' : activeTab === 'user' ? 'calc(33.33% + 4px)' : 'calc(66.66% + 4px)',
                                     width: 'calc(33.33% - 8px)',
                                 }}
                                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
@@ -310,119 +310,150 @@ export default function LoginPage() {
                             ))}
                         </motion.div>
 
-                        {/* ── Form ── */}
-                        <form onSubmit={handleSubmit} className="space-y-4">
-                            {/* Username */}
+                        {/* ── Form (hidden for guest) ── */}
+                        {activeTab === 'guest' ? (
                             <motion.div
-                                initial={{ opacity: 0, x: -15 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.4 }}
-                                className="relative group"
-                            >
-                                <label className="text-[10px] text-slate-600 mb-1.5 block uppercase tracking-wider" style={B}>Username</label>
-                                <div className="relative">
-                                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                                        <User size={14} className="text-slate-600 group-focus-within:text-violet-400 transition-colors" />
-                                    </div>
-                                    <input
-                                        type="text"
-                                        value={username}
-                                        onChange={(e) => setUsername(e.target.value)}
-                                        placeholder="Enter username"
-                                        className="w-full rounded-xl py-3 pl-10 pr-4 text-white text-sm focus:outline-none transition-all placeholder-slate-600"
-                                        style={inputStyle}
-                                        autoComplete="username"
-                                        onFocus={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.4)'; e.target.style.boxShadow = '0 0 20px rgba(139,92,246,0.08)'; }}
-                                        onBlur={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.12)'; e.target.style.boxShadow = 'none'; }}
-                                    />
-                                </div>
-                            </motion.div>
-
-                            {/* Password */}
-                            <motion.div
-                                initial={{ opacity: 0, x: -15 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.5 }}
-                                className="relative group"
-                            >
-                                <label className="text-[10px] text-slate-600 mb-1.5 block uppercase tracking-wider" style={B}>Password</label>
-                                <div className="relative">
-                                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                                        <Lock size={14} className="text-slate-600 group-focus-within:text-violet-400 transition-colors" />
-                                    </div>
-                                    <input
-                                        type={showPassword ? 'text' : 'password'}
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value)}
-                                        placeholder="Enter password"
-                                        className="w-full rounded-xl py-3 pl-10 pr-12 text-white text-sm focus:outline-none transition-all placeholder-slate-600"
-                                        style={inputStyle}
-                                        autoComplete="current-password"
-                                        onFocus={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.4)'; e.target.style.boxShadow = '0 0 20px rgba(139,92,246,0.08)'; }}
-                                        onBlur={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.12)'; e.target.style.boxShadow = 'none'; }}
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-600 hover:text-violet-400 transition-colors cursor-pointer"
-                                    >
-                                        {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
-                                    </button>
-                                </div>
-                            </motion.div>
-
-                            {/* Error */}
-                            <AnimatePresence>
-                                {error && (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: -8, height: 0 }}
-                                        animate={{ opacity: 1, y: 0, height: 'auto' }}
-                                        exit={{ opacity: 0, y: -8, height: 0 }}
-                                        className="flex items-center gap-2 text-red-300 text-sm px-4 py-2.5 rounded-xl"
-                                        style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', ...B }}
-                                    >
-                                        <AlertCircle size={14} />
-                                        {error}
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-
-                            {/* Submit */}
-                            <motion.button
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.6 }}
-                                type="submit"
-                                disabled={loading}
-                                whileHover={{ scale: loading ? 1 : 1.01, boxShadow: loading ? 'none' : '0 0 35px rgba(139,92,246,0.3)' }}
-                                whileTap={{ scale: loading ? 1 : 0.99 }}
-                                className={`w-full py-3.5 rounded-xl font-bold text-white text-sm relative overflow-hidden transition-all cursor-pointer ${loading ? 'opacity-60 cursor-wait' : ''
-                                    }`}
-                                style={{
-                                    background: loading
-                                        ? 'rgba(139,92,246,0.3)'
-                                        : 'linear-gradient(135deg, rgba(139,92,246,0.9), rgba(168,85,247,0.8), rgba(236,72,153,0.7))',
-                                    boxShadow: '0 4px 20px rgba(139,92,246,0.2)',
-                                    ...B,
-                                }}
+                                transition={{ delay: 0.4 }}
+                                className="space-y-5 mt-2"
                             >
-                                {loading ? (
-                                    <div className="flex items-center justify-center gap-2">
-                                        <motion.div
-                                            animate={{ rotate: 360 }}
-                                            transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-                                            className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full"
-                                        />
-                                        Authenticating...
-                                    </div>
-                                ) : (
+                                <p className="text-slate-400 text-center text-sm leading-relaxed" style={B}>
+                                    Explore the fraud detection dashboard instantly — no account needed.
+                                </p>
+                                <motion.button
+                                    type="button"
+                                    onClick={handleGuestLogin}
+                                    whileHover={{ scale: 1.01, boxShadow: '0 0 35px rgba(139,92,246,0.3)' }}
+                                    whileTap={{ scale: 0.99 }}
+                                    className="w-full py-3.5 rounded-xl font-bold text-white text-sm cursor-pointer"
+                                    style={{
+                                        background: 'linear-gradient(135deg, rgba(139,92,246,0.9), rgba(168,85,247,0.8), rgba(236,72,153,0.7))',
+                                        boxShadow: '0 4px 20px rgba(139,92,246,0.2)',
+                                        ...B,
+                                    }}
+                                >
                                     <span className="flex items-center justify-center gap-2">
-                                        {activeTab === 'admin' ? 'Sign in as Admin' : 'Sign in as User'}
-                                        <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                                        <Sparkles size={16} />
+                                        Continue as Guest
+                                        <ArrowRight size={16} />
                                     </span>
-                                )}
-                            </motion.button>
-                        </form>
+                                </motion.button>
+                            </motion.div>
+                        ) : (
+                            <form onSubmit={handleSubmit} className="space-y-4">
+                                {/* Username */}
+                                <motion.div
+                                    initial={{ opacity: 0, x: -15 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: 0.4 }}
+                                    className="relative group"
+                                >
+                                    <label className="text-[10px] text-slate-600 mb-1.5 block uppercase tracking-wider" style={B}>Username</label>
+                                    <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                                            <User size={14} className="text-slate-600 group-focus-within:text-violet-400 transition-colors" />
+                                        </div>
+                                        <input
+                                            type="text"
+                                            value={username}
+                                            onChange={(e) => setUsername(e.target.value)}
+                                            placeholder="Enter username"
+                                            className="w-full rounded-xl py-3 pl-10 pr-4 text-white text-sm focus:outline-none transition-all placeholder-slate-600"
+                                            style={inputStyle}
+                                            autoComplete="username"
+                                            onFocus={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.4)'; e.target.style.boxShadow = '0 0 20px rgba(139,92,246,0.08)'; }}
+                                            onBlur={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.12)'; e.target.style.boxShadow = 'none'; }}
+                                        />
+                                    </div>
+                                </motion.div>
+
+                                {/* Password */}
+                                <motion.div
+                                    initial={{ opacity: 0, x: -15 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: 0.5 }}
+                                    className="relative group"
+                                >
+                                    <label className="text-[10px] text-slate-600 mb-1.5 block uppercase tracking-wider" style={B}>Password</label>
+                                    <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                                            <Lock size={14} className="text-slate-600 group-focus-within:text-violet-400 transition-colors" />
+                                        </div>
+                                        <input
+                                            type={showPassword ? 'text' : 'password'}
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
+                                            placeholder="Enter password"
+                                            className="w-full rounded-xl py-3 pl-10 pr-12 text-white text-sm focus:outline-none transition-all placeholder-slate-600"
+                                            style={inputStyle}
+                                            autoComplete="current-password"
+                                            onFocus={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.4)'; e.target.style.boxShadow = '0 0 20px rgba(139,92,246,0.08)'; }}
+                                            onBlur={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.12)'; e.target.style.boxShadow = 'none'; }}
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowPassword(!showPassword)}
+                                            className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-600 hover:text-violet-400 transition-colors cursor-pointer"
+                                        >
+                                            {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                                        </button>
+                                    </div>
+                                </motion.div>
+
+                                {/* Error */}
+                                <AnimatePresence>
+                                    {error && (
+                                        <motion.div
+                                            initial={{ opacity: 0, y: -8, height: 0 }}
+                                            animate={{ opacity: 1, y: 0, height: 'auto' }}
+                                            exit={{ opacity: 0, y: -8, height: 0 }}
+                                            className="flex items-center gap-2 text-red-300 text-sm px-4 py-2.5 rounded-xl"
+                                            style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', ...B }}
+                                        >
+                                            <AlertCircle size={14} />
+                                            {error}
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+
+                                {/* Submit */}
+                                <motion.button
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.6 }}
+                                    type="submit"
+                                    disabled={loading}
+                                    whileHover={{ scale: loading ? 1 : 1.01, boxShadow: loading ? 'none' : '0 0 35px rgba(139,92,246,0.3)' }}
+                                    whileTap={{ scale: loading ? 1 : 0.99 }}
+                                    className={`w-full py-3.5 rounded-xl font-bold text-white text-sm relative overflow-hidden transition-all cursor-pointer ${loading ? 'opacity-60 cursor-wait' : ''
+                                        }`}
+                                    style={{
+                                        background: loading
+                                            ? 'rgba(139,92,246,0.3)'
+                                            : 'linear-gradient(135deg, rgba(139,92,246,0.9), rgba(168,85,247,0.8), rgba(236,72,153,0.7))',
+                                        boxShadow: '0 4px 20px rgba(139,92,246,0.2)',
+                                        ...B,
+                                    }}
+                                >
+                                    {loading ? (
+                                        <div className="flex items-center justify-center gap-2">
+                                            <motion.div
+                                                animate={{ rotate: 360 }}
+                                                transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                                                className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full"
+                                            />
+                                            Authenticating...
+                                        </div>
+                                    ) : (
+                                        <span className="flex items-center justify-center gap-2">
+                                            {activeTab === 'admin' ? 'Sign in as Admin' : 'Sign in as User'}
+                                            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                                        </span>
+                                    )}
+                                </motion.button>
+                            </form>
+                        )}
 
                         {/* Footer note */}
                         <motion.p

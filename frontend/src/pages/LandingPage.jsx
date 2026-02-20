@@ -125,12 +125,9 @@ const Nav = () => {
     <motion.nav initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, delay: 0.1 }}
       className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${s ? 'bg-[#07070a]/80 backdrop-blur-2xl border-b border-white/[0.04]' : ''}`}>
-      <div className="max-w-[1400px] mx-auto px-8 h-[70px] flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center">
-            <Radar size={16} className="text-white" />
-          </div>
-          <span className="text-white font-bold text-[17px] tracking-tight" style={H}>FraudShield</span>
+      <div className="max-w-[1400px] mx-auto px-8 h-[80px] flex items-center justify-between">
+        <div className="flex items-center gap-2.5 pl-2">
+          <img src="/logo.png" alt="MuleX" className="h-14 md:h-16 w-auto object-contain shrink-0" />
         </div>
         <div className="hidden md:flex items-center gap-1">
           {['Features', 'Process', 'Showcase'].map(l => (
@@ -529,8 +526,8 @@ const BentoFeatures = () => {
           <FeatureCard color="violet" delay={0} className="lg:col-span-2 lg:row-span-2">
             <div className="absolute inset-0">
               <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop"
-                alt="" loading="lazy" className="w-full h-full object-cover opacity-[0.1] group-hover:opacity-[0.2] group-hover:scale-105 transition-all duration-700" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/70 to-transparent" />
+                alt="" loading="lazy" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#07070a]/90 via-[#07070a]/50 to-transparent" />
             </div>
             <div className="relative z-10 p-8 md:p-10 flex flex-col justify-end h-full min-h-[420px]">
               {/* Floating stats in top-right */}
@@ -567,8 +564,8 @@ const BentoFeatures = () => {
           <FeatureCard color="amber" delay={0.1}>
             <div className="absolute inset-0">
               <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=600&auto=format&fit=crop"
-                alt="" loading="lazy" className="w-full h-full object-cover opacity-[0.06] group-hover:opacity-[0.12] transition-opacity duration-700" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-[#07070a]/50" />
+                alt="" loading="lazy" className="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#07070a]/90 to-transparent" />
             </div>
             <div className="relative z-10 p-7">
               <div className="flex items-center justify-between mb-5">
@@ -607,8 +604,8 @@ const BentoFeatures = () => {
           <FeatureCard color="emerald" delay={0.15}>
             <div className="absolute inset-0">
               <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=600&auto=format&fit=crop"
-                alt="" loading="lazy" className="w-full h-full object-cover opacity-[0.06] group-hover:opacity-[0.12] transition-opacity duration-700" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-[#07070a]/50" />
+                alt="" loading="lazy" className="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#07070a]/90 to-transparent" />
             </div>
             <div className="relative z-10 p-7">
               <div className="flex items-center justify-between mb-5">
@@ -700,44 +697,43 @@ const Process = () => {
           {steps.map((s, i) => (
             <Reveal key={i} delay={i * 0.1}>
               <motion.div
-                whileHover={{ y: -6, boxShadow: `0 20px 50px ${s.glow}` }}
-                transition={{ duration: 0.3 }}
-                className="group relative rounded-2xl overflow-hidden transition-all duration-500 h-full"
-                style={{ border: '1px solid rgba(255,255,255,0.06)', background: 'rgba(255,255,255,0.015)' }}
+                whileHover={{ y: -8, boxShadow: `0 30px 60px ${s.glow}` }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative rounded-[28px] transition-all duration-500 h-full flex flex-col"
+                style={{ border: '1px solid rgba(255,255,255,0.06)', background: 'linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.005) 100%)' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = s.glow.replace('0.2', '0.4'); }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; }}>
-                {/* Image header */}
-                <div className="h-40 overflow-hidden relative">
-                  <img src={s.img} alt="" loading="lazy"
-                    className="w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#07070a]/40 to-[#07070a]" />
-                  {/* Step number badge */}
-                  <motion.div
-                    whileHover={{ scale: 1.1 }}
-                    className={`absolute top-4 left-5 w-9 h-9 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center shadow-lg`}
-                    style={{ boxShadow: `0 4px 15px ${s.glow}` }}>
-                    <span className="text-[14px] font-black text-white" style={H}>{i + 1}</span>
-                  </motion.div>
-                  {/* Connector arrow (desktop) */}
-                  {i < 3 && (
-                    <div className="hidden lg:flex absolute top-1/2 -right-3 w-6 items-center z-20 -translate-y-1/2">
-                      <motion.div animate={{ x: [0, 4, 0] }} transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}>
-                        <ChevronRight size={18} className="text-white/20" />
-                      </motion.div>
+
+                {/* Premium Inner Image Container */}
+                <div className="p-3 flex-shrink-0">
+                  <div className="h-44 rounded-[20px] overflow-hidden relative shadow-lg bg-[#0b0b12]">
+                    <img src={s.img} alt="" loading="lazy"
+                      className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-[1.2s] ease-[0.22,1,0.36,1]" />
+                    {/* Inner glass overlay for refined lighting */}
+                    <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-[20px] pointer-events-none" />
+
+                    {/* Glassmorphic Step Number */}
+                    <div className="absolute top-4 left-4 w-10 h-10 rounded-[14px] bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-xl group-hover:bg-black/60 transition-colors">
+                      <span className="text-[14px] font-black text-white" style={H}>{i + 1}</span>
                     </div>
-                  )}
-                </div>
-                <div className="p-6">
-                  <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center text-white mb-4 shadow-lg group-hover:scale-110 group-hover:shadow-[0_0_25px_${s.glow}] transition-all duration-300`}
-                    style={{ boxShadow: `0 4px 15px ${s.glow}` }}>
-                    <s.icon size={20} />
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-2" style={H}>{s.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed" style={B}>{s.desc}</p>
                 </div>
-                {/* Bottom glow line */}
-                <div className="absolute bottom-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{ background: `linear-gradient(90deg, transparent, ${s.glow.replace('0.2', '0.5')}, transparent)` }} />
+
+                {/* Content Section */}
+                <div className="px-7 pb-8 pt-4 flex flex-col flex-grow">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className={`w-12 h-12 rounded-[16px] bg-gradient-to-br ${s.color} flex items-center justify-center text-white shadow-lg group-hover:scale-110 group-hover:shadow-[0_0_25px_${s.glow}] transition-all duration-500`}
+                      style={{ boxShadow: `0 4px 15px ${s.glow}` }}>
+                      <s.icon size={22} />
+                    </div>
+                    <h3 className="text-[19px] font-bold text-white tracking-tight" style={H}>{s.title}</h3>
+                  </div>
+                  <p className="text-slate-400 text-[14.5px] leading-relaxed" style={B}>{s.desc}</p>
+                </div>
+
+                {/* Bottom interactive glow bar */}
+                <div className="absolute bottom-0 left-0 right-0 h-[3px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-b-[28px]"
+                  style={{ background: `linear-gradient(90deg, transparent, ${s.glow.replace('0.2', '0.6')}, transparent)` }} />
               </motion.div>
             </Reveal>
           ))}
@@ -802,7 +798,7 @@ const Showcase = () => {
             <div className="aspect-[21/9] relative overflow-hidden">
               <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?q=80&w=2600&auto=format&fit=crop"
                 alt="Dashboard" loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-[1.2s]" />
+                className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-[1.2s]" />
 
 
               {/* Left overlay panel */}
@@ -1099,10 +1095,7 @@ const Footer = () => (
   <footer className="bg-[#07070a] py-12 border-t border-white/[0.04]">
     <div className="max-w-[1400px] mx-auto px-8 flex flex-col md:flex-row items-center justify-between gap-6">
       <div className="flex items-center gap-2.5">
-        <div className="w-7 h-7 rounded-md bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center">
-          <Radar size={14} className="text-white" />
-        </div>
-        <span className="text-white font-bold text-sm" style={H}>FraudShield</span>
+        <img src="/logo.png" alt="MuleX" className="h-8 w-auto object-contain" />
       </div>
       <div className="flex gap-6">
         {['Features', 'Pricing', 'Docs', 'Contact'].map(l => (
@@ -1122,7 +1115,7 @@ export default function LandingPage() {
     <div className="bg-[#07070a] min-h-screen text-white selection:bg-violet-500/30" style={B}>
       <Nav />
       <Hero />
-      <TrustedBy />
+
       <BentoFeatures />
       <Process />
       <Showcase />

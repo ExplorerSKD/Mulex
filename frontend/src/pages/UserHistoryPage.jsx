@@ -265,10 +265,7 @@ export default function UserHistoryPage() {
                 <footer className="border-t border-white/[0.04] mt-8">
                     <div className="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                            <div className="w-5 h-5 rounded bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center">
-                                <Radar size={10} className="text-white" />
-                            </div>
-                            <span className="text-slate-600 text-[11px]" style={B}>History © {new Date().getFullYear()}</span>
+                            <img src="/logo.png" alt="MuleX" className="h-6 w-auto object-contain" />
                         </div>
                         <span className="text-slate-700 text-[10px]" style={B}>Money Muling Detection Engine</span>
                     </div>

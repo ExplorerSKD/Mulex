@@ -105,22 +105,8 @@ export default function DashboardPage() {
                             <span>Home</span>
                         </motion.button>
 
-                        <div className="flex items-center gap-3">
-                            <motion.div
-                                animate={{ boxShadow: ['0 0 12px rgba(139,92,246,0.3)', '0 0 24px rgba(139,92,246,0.5)', '0 0 12px rgba(139,92,246,0.3)'] }}
-                                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                                className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center"
-                            >
-                                <Radar size={16} className="text-white" />
-                            </motion.div>
-                            <div className="hidden sm:block">
-                                <h1 className="text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-violet-200 to-fuchsia-300" style={H}>
-                                    Money Muling Detection
-                                </h1>
-                                <p className="text-[10px] text-slate-500 tracking-wider uppercase" style={B}>
-                                    Graph-Based Financial Crime Detection
-                                </p>
-                            </div>
+                        <div className="flex items-center gap-3 pl-2">
+                            <img src="/logo.png" alt="MuleX" className="h-14 md:h-16 w-auto object-contain shrink-0" />
                         </div>
                     </div>
 
@@ -297,13 +283,8 @@ export default function DashboardPage() {
             {/* ── Footer ──────────────────────────────────────── */}
             <footer className="relative z-10 border-t border-white/[0.04] mt-16">
                 <div className="max-w-[1600px] mx-auto px-8 py-6 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                        <div className="w-5 h-5 rounded bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center">
-                            <Radar size={10} className="text-white" />
-                        </div>
-                        <span className="text-slate-600 text-[11px]" style={B}>
-                            Money Muling Detection Engine © {new Date().getFullYear()}
-                        </span>
+                    <div className="flex items-center gap-2 pl-2">
+                        <img src="/logo.png" alt="MuleX" className="h-8 md:h-10 w-auto object-contain shrink-0" />
                     </div>
                     <span className="text-slate-700 text-[10px]" style={B}>Graph-Based Financial Crime Detection</span>
                 </div>

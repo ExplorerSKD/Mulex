@@ -196,8 +196,8 @@ export default function ProfilePage() {
                                         }}
                                     >
                                         <div className={`w-9 h-9 rounded-lg flex items-center justify-center bg-gradient-to-br ${item.color === 'cyan' ? 'from-cyan-500/20 to-blue-500/20' :
-                                                item.color === 'violet' ? 'from-violet-500/20 to-purple-500/20' :
-                                                    'from-fuchsia-500/20 to-pink-500/20'
+                                            item.color === 'violet' ? 'from-violet-500/20 to-purple-500/20' :
+                                                'from-fuchsia-500/20 to-pink-500/20'
                                             }`}>
                                             <item.icon size={15} className={
                                                 item.color === 'cyan' ? 'text-cyan-400' :
@@ -221,10 +221,7 @@ export default function ProfilePage() {
                 <footer className="border-t border-white/[0.04] mt-8">
                     <div className="max-w-4xl mx-auto px-6 py-5 flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                            <div className="w-5 h-5 rounded bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center">
-                                <Radar size={10} className="text-white" />
-                            </div>
-                            <span className="text-slate-600 text-[11px]" style={B}>Profile © {new Date().getFullYear()}</span>
+                            <img src="/logo.png" alt="MuleX" className="h-6 w-auto object-contain" />
                         </div>
                         <span className="text-slate-700 text-[10px]" style={B}>Money Muling Detection Engine</span>
                     </div>
